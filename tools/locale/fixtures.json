@@ -1,0 +1,740 @@
+{
+  "xliff-nobreak-edge": [
+    [
+      {
+        "id": "a",
+        "src": "总额 {n}",
+        "dst": "Total {n}"
+      }
+    ],
+    [
+      {
+        "id": "a",
+        "src": "总额 {n}",
+        "dst": "Total {n}"
+      }
+    ]
+  ],
+  "segment-id-content-swap": [
+    {
+      "before": [
+        {
+          "id": "1",
+          "src": "Open",
+          "dst": "开启"
+        },
+        {
+          "id": "2",
+          "src": "Open",
+          "dst": "打开"
+        }
+      ],
+      "after": [
+        {
+          "id": "1",
+          "src": "Open",
+          "dst": "打开"
+        },
+        {
+          "id": "2",
+          "src": "Open",
+          "dst": "开启"
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          "id": "1",
+          "src": "Open",
+          "dst": "开启"
+        },
+        {
+          "id": "2",
+          "src": "Open",
+          "dst": "打开"
+        }
+      ],
+      "after": [
+        {
+          "id": "1",
+          "src": "Open",
+          "dst": "开启"
+        },
+        {
+          "id": "2",
+          "src": "Open",
+          "dst": "打开"
+        }
+      ]
+    }
+  ],
+  "cue-split-silent-gap": [
+    {
+      "before": [
+        {
+          "start": 0,
+          "end": 1000,
+          "text": "A B"
+        }
+      ],
+      "after": [
+        {
+          "start": 0,
+          "end": 300,
+          "text": "A"
+        },
+        {
+          "start": 500,
+          "end": 1000,
+          "text": "B"
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          "start": 0,
+          "end": 1000,
+          "text": "A B"
+        }
+      ],
+      "after": [
+        {
+          "start": 0,
+          "end": 500,
+          "text": "A"
+        },
+        {
+          "start": 500,
+          "end": 1000,
+          "text": "B"
+        }
+      ]
+    }
+  ],
+  "speaker-alias-partial-rollout": [
+    {
+      "aliases": {
+        "主持人": "小周"
+      },
+      "cues": [
+        {
+          "section": "一",
+          "speaker": "小周"
+        },
+        {
+          "section": "一",
+          "speaker": "主持人"
+        }
+      ]
+    },
+    {
+      "aliases": {
+        "主持人": "小周"
+      },
+      "cues": [
+        {
+          "section": "一",
+          "speaker": "小周"
+        },
+        {
+          "section": "二",
+          "speaker": "主持人"
+        }
+      ]
+    }
+  ],
+  "placeholder-isolate-scope": [
+    [
+      {
+        "id": "x",
+        "text": "⁦{name} added⁩"
+      }
+    ],
+    [
+      {
+        "id": "x",
+        "text": "⁦{name}⁩ added"
+      }
+    ]
+  ],
+  "glossary-exemption-collision": [
+    {
+      "rules": [
+        {
+          "term": "旧版",
+          "allowed_contexts": [
+            "历史引句"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a",
+          "context": "历史引句",
+          "target": "查看旧版"
+        },
+        {
+          "id": "b",
+          "context": "按钮",
+          "target": "查看旧版"
+        }
+      ]
+    },
+    {
+      "rules": [
+        {
+          "term": "旧版",
+          "allowed_contexts": [
+            "历史引句"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a",
+          "context": "历史引句",
+          "target": "查看旧版"
+        },
+        {
+          "id": "b",
+          "context": "按钮",
+          "target": "新版指引"
+        }
+      ]
+    }
+  ],
+  "context-comment-stale-approval": [
+    {
+      "before": {
+        "a": {
+          "source": "Open",
+          "target": "打开",
+          "context": "文件",
+          "status": "approved"
+        }
+      },
+      "after": {
+        "a": {
+          "source": "Open",
+          "target": "打开",
+          "context": "商店营业",
+          "status": "approved"
+        }
+      }
+    },
+    {
+      "before": {
+        "a": {
+          "source": "Open",
+          "target": "打开",
+          "context": "文件",
+          "status": "approved"
+        }
+      },
+      "after": {
+        "a": {
+          "source": "Open",
+          "target": "打开",
+          "context": "文件 ",
+          "status": "approved"
+        }
+      }
+    }
+  ],
+  "menu-accelerator-state-witness": [
+    {
+      "items": [
+        {
+          "id": "a",
+          "menu": "文件",
+          "accelerator": "X",
+          "states": [
+            "在线",
+            "离线"
+          ]
+        },
+        {
+          "id": "b",
+          "menu": "文件",
+          "accelerator": "x",
+          "states": [
+            "在线"
+          ]
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "id": "a",
+          "menu": "文件",
+          "accelerator": "X",
+          "states": [
+            "离线"
+          ]
+        },
+        {
+          "id": "b",
+          "menu": "文件",
+          "accelerator": "x",
+          "states": [
+            "在线"
+          ]
+        }
+      ]
+    }
+  ],
+  "tm-obsolete-lineage-reuse": [
+    {
+      "tm": [
+        {
+          "locale": "zh",
+          "source": "A",
+          "target": "甲",
+          "status": "obsolete"
+        }
+      ],
+      "delivered": [
+        {
+          "id": "x",
+          "locale": "zh",
+          "source": "A",
+          "target": "甲",
+          "origin": "memory"
+        }
+      ]
+    },
+    {
+      "tm": [
+        {
+          "locale": "zh",
+          "source": "A",
+          "target": "甲",
+          "status": "obsolete"
+        },
+        {
+          "locale": "zh",
+          "source": "A",
+          "target": "甲",
+          "status": "approved"
+        }
+      ],
+      "delivered": [
+        {
+          "id": "x",
+          "locale": "zh",
+          "source": "A",
+          "target": "甲",
+          "origin": "memory"
+        }
+      ]
+    }
+  ],
+  "plural-index-cycle": [
+    [
+      {
+        "id": "x",
+        "before": [
+          "甲",
+          "乙",
+          "丙"
+        ],
+        "after": [
+          "丙",
+          "甲",
+          "乙"
+        ]
+      }
+    ],
+    [
+      {
+        "id": "x",
+        "before": [
+          "甲",
+          "乙",
+          "丙"
+        ],
+        "after": [
+          "甲",
+          "丙",
+          "乙"
+        ]
+      }
+    ]
+  ],
+  "caption-region-overlap-regression": [
+    {
+      "before": {
+        "a": {
+          "start": 0,
+          "end": 20,
+          "region": "left"
+        },
+        "b": {
+          "start": 2,
+          "end": 15,
+          "region": "right"
+        }
+      },
+      "after": {
+        "a": {
+          "start": 0,
+          "end": 20,
+          "region": "right"
+        },
+        "b": {
+          "start": 2,
+          "end": 15,
+          "region": "right"
+        }
+      }
+    },
+    {
+      "before": {
+        "a": {
+          "start": 0,
+          "end": 20,
+          "region": "left"
+        },
+        "b": {
+          "start": 2,
+          "end": 15,
+          "region": "right"
+        }
+      },
+      "after": {
+        "a": {
+          "start": 0,
+          "end": 20,
+          "region": "left"
+        },
+        "b": {
+          "start": 2,
+          "end": 15,
+          "region": "right"
+        }
+      }
+    }
+  ],
+  "same-text-offset-steps": [
+    {
+      "before": [
+        {
+          "id": 1,
+          "start": 1,
+          "end": 2,
+          "text": "a"
+        },
+        {
+          "id": 2,
+          "start": 3,
+          "end": 4,
+          "text": "b"
+        },
+        {
+          "id": 3,
+          "start": 5,
+          "end": 6,
+          "text": "c"
+        },
+        {
+          "id": 4,
+          "start": 7,
+          "end": 8,
+          "text": "d"
+        }
+      ],
+      "after": [
+        {
+          "id": 1,
+          "start": 1,
+          "end": 2,
+          "text": "a"
+        },
+        {
+          "id": 2,
+          "start": 3,
+          "end": 4,
+          "text": "b"
+        },
+        {
+          "id": 3,
+          "start": 105,
+          "end": 106,
+          "text": "c"
+        },
+        {
+          "id": 4,
+          "start": 107,
+          "end": 108,
+          "text": "d"
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          "id": 1,
+          "start": 1,
+          "end": 2,
+          "text": "a"
+        },
+        {
+          "id": 2,
+          "start": 3,
+          "end": 4,
+          "text": "b"
+        },
+        {
+          "id": 3,
+          "start": 5,
+          "end": 6,
+          "text": "c"
+        }
+      ],
+      "after": [
+        {
+          "id": 1,
+          "start": 1,
+          "end": 2,
+          "text": "a"
+        },
+        {
+          "id": 2,
+          "start": 3,
+          "end": 4,
+          "text": "b"
+        },
+        {
+          "id": 3,
+          "start": 105,
+          "end": 106,
+          "text": "c"
+        }
+      ]
+    }
+  ],
+  "unit-placeholder-binding-swap": [
+    {
+      "units": [
+        "kg",
+        "m"
+      ],
+      "rows": [
+        {
+          "id": "m",
+          "src": "{height} m; {weight} kg",
+          "dst": "{weight} m；{height} kg"
+        }
+      ]
+    },
+    {
+      "units": [
+        "kg",
+        "m"
+      ],
+      "rows": [
+        {
+          "id": "m",
+          "src": "{height} m; {weight} kg",
+          "dst": "{weight} kg；{height} m"
+        }
+      ]
+    }
+  ],
+  "silent-fallback-blocker": [
+    {
+      "chain": [
+        "zh-HK",
+        "zh",
+        "en"
+      ],
+      "keys": [
+        "a"
+      ],
+      "before": {
+        "zh": {
+          "a": "開始"
+        }
+      },
+      "after": {
+        "zh": {
+          "a": "開始"
+        },
+        "zh-HK": {
+          "a": "  "
+        }
+      }
+    },
+    {
+      "chain": [
+        "zh-HK",
+        "zh",
+        "en"
+      ],
+      "keys": [
+        "a"
+      ],
+      "before": {
+        "zh": {
+          "a": "開始"
+        }
+      },
+      "after": {
+        "zh": {
+          "a": "開始"
+        },
+        "zh-HK": {
+          "a": " 開始 "
+        }
+      }
+    }
+  ],
+  "review-notes-roundtrip-orphan": [
+    {
+      "sent": {
+        "x": {
+          "target": "甲",
+          "comments": [
+            {
+              "id": "7",
+              "state": "open"
+            }
+          ]
+        }
+      },
+      "returned": {
+        "x": {
+          "target": "甲",
+          "comments": []
+        }
+      }
+    },
+    {
+      "sent": {
+        "x": {
+          "target": "甲",
+          "comments": [
+            {
+              "id": "7",
+              "state": "open"
+            }
+          ]
+        }
+      },
+      "returned": {
+        "x": {
+          "target": "甲",
+          "comments": [
+            {
+              "id": "7",
+              "state": "resolved"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "refrain-linebreak-instability": [
+    [
+      {
+        "id": 1,
+        "speaker": "a",
+        "budget": 20,
+        "text": "a b\nc"
+      },
+      {
+        "id": 2,
+        "speaker": "a",
+        "budget": 20,
+        "text": "a\nb c"
+      }
+    ],
+    [
+      {
+        "id": 1,
+        "speaker": "a",
+        "budget": 20,
+        "text": "a b\nc"
+      },
+      {
+        "id": 2,
+        "speaker": "a",
+        "budget": 10,
+        "text": "a\nb c"
+      }
+    ]
+  ],
+  "catalog-canonical-byte-drift": [
+    {
+      "before": {
+        "x": {
+          "source": "a",
+          "target": "é",
+          "approved": true
+        }
+      },
+      "after": {
+        "x": {
+          "source": "a",
+          "target": "é",
+          "approved": true
+        }
+      }
+    },
+    {
+      "before": {
+        "x": {
+          "source": "a",
+          "target": "é",
+          "approved": true
+        }
+      },
+      "after": {
+        "x": {
+          "source": "b",
+          "target": "é",
+          "approved": true
+        }
+      }
+    }
+  ],
+  "regional-fallback-source-lineage": [
+    {
+      "chain": [
+        "pt-BR",
+        "pt"
+      ],
+      "catalogs": {
+        "pt": {
+          "a": {
+            "source_rev": "v1",
+            "value": "x"
+          }
+        }
+      },
+      "expected": {
+        "a": "v2"
+      }
+    },
+    {
+      "chain": [
+        "pt-BR",
+        "pt"
+      ],
+      "catalogs": {
+        "pt": {
+          "a": {
+            "source_rev": "v1",
+            "value": "x"
+          }
+        }
+      },
+      "expected": {
+        "a": "v1"
+      }
+    }
+  ]
+}

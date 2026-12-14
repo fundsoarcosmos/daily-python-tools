@@ -1,0 +1,200 @@
+[
+  {
+    "script": "crop_raster_regression.py",
+    "title": "换源后裁剪窗口越界",
+    "description": "检查先前合法、换到较小光栅后才越界的像素矩形。只接受同坐标系，旋转应预先处理。",
+    "search_keywords_en": "editor crop keyframes source dimensions change pixel region clipped revision manifest",
+    "search_keywords_zh": "取景裁剪跨版本越界 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/palmier-io/palmier-pro/blob/main/Sources/PalmierPro/Agent/Tools/ToolDefinitions.swift",
+    "difference": "提供静态裁剪与关键帧编辑；未见比较换源前后并单独报新增越界。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "interpreted_rate_drift.py",
+    "title": "素材解释帧率变化造成长度漂移",
+    "description": "保持同一段源帧数，按原、新解释帧率计算输出帧上的精确长度漂移；并非检测文件的真实帧率。",
+    "search_keywords_en": "editing footage interpreted fps expected cut length drift export edit manifest compare",
+    "search_keywords_zh": "帧率误解移交 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/thejunglefruit/edit-as-data",
+    "difference": "检查媒体供给和实际帧对齐；未见把相同素材帧数分别按两次解释速率比较。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "matte_overlay_regression.py",
+    "title": "遮幅修订压住原本可见的图形",
+    "description": "比较同一图形包围盒在旧、新可见画面内的可见面积，报告丢失大于阈值的图形；不识别字幕或实际图像。",
+    "search_keywords_en": "edit revision title safe overlay bounding box letterbox region compare subtitle excluded graphics",
+    "search_keywords_zh": "遮幅区字幕风险 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/ConformLabs/surehand-mcp",
+    "difference": "逐帧检测 AE 图层的绝对安全区；本工具仅比两版遮幅对同一个图形造成的新增可见面积损失。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "multicam_angle_alias.py",
+    "title": "多机位角位编号没变但素材错接",
+    "description": "按事件编号匹配两份剪辑决策，仅指出角位编号不变但两次映射指向不同源素材的事件。",
+    "search_keywords_en": "multicam angle order renumber unchanged edit source clip wrong angle detection revision",
+    "search_keywords_zh": "多机位角位重映射 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/simon-lowes/montage",
+    "difference": "含多机位编辑器；未见对角位编号保持不变的切点做跨版本素材换绑诊断。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "retime_handle_budget.py",
+    "title": "变速镜头的过渡预留不足",
+    "description": "在离散的源帧坐标上按进、出区间相邻两个关键帧的斜率线性外推过渡；支持反放，超出源边界即报告。",
+    "search_keywords_en": "retime edit keyframe reserve source handles for dissolves detect overshoot timeline",
+    "search_keywords_zh": "变速镜头可用范围 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/thejunglefruit/edit-as-data",
+    "difference": "提示镜头要求的时间超过素材；未见按倒放/变速关键帧外推过渡预留。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "slate_baseline_shift.py",
+    "title": "双系统拍板基线被更换",
+    "description": "本工具比较同一场记板在两个交接版本中声画锚点偏差，并排除只发生在两轨同时平移的情况，不对媒体做自动同步。",
+    "search_keywords_en": "dual-system sound clapper drift two sync anchors compare camera recorder slate manifest",
+    "search_keywords_zh": "双系统同步漂移 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/tin2tin/Audio_Sync_Tools",
+    "difference": "对媒体自动找同步，未见基于两份场记快照识别已记录偏移的变化。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "delivery_alias_mixup.py",
+    "title": "跨目的地复用的交付别名错指剪辑",
+    "description": "同一个交付别名同时出现于多个目的地时，按每个目的地单独声明的应交剪辑检查实际映射。相同剪辑的合法复用不报。",
+    "search_keywords_en": "video archival deliverables ISO territory platform alias delivery filename semantic metadata same basename conflicting cut ID two destinations",
+    "search_keywords_zh": "平台交付别名交叉串线 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/Georgie995/manifest-doctor",
+    "difference": "解释实际文件清单路径冲突；不针对不同目的地同一业务别名到剪辑版号的语义串线。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "proxy_rotation_disagreement.py",
+    "title": "代理和原片的旋转解释不一致",
+    "description": "以代理与原片明确声明的显示方向差异，求两者应用旋转与像素长宽比后的画面比例；排除允许的等效缩放，不读取媒体。",
+    "search_keywords_en": "proxy manifest original full raster crop orientation audio track contradiction editorial media ingest",
+    "search_keywords_zh": "代理原片声明矛盾 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/resolve-advanced/server/editorial.mjs",
+    "difference": "通过交接清单支持保形；未见同时使用代理旋转烘焙声明和原片像素比例验证配对。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "timeline_slip_only.py",
+    "title": "只找时间线上看不出的滑移剪辑",
+    "description": "从两版剪辑列表中筛出轨道、时间线区间和源素材不变，但同长源区间前后等量滑动的事件。",
+    "search_keywords_en": "edit decision lists identify slip edits same sequence interval shifted source compare source ranges",
+    "search_keywords_zh": "巡检滑移镜头 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/leancoderkavy/premiere-pro-mcp/blob/main/src/tools/advanced.ts",
+    "difference": "支持执行并验证单次源裁剪；未见只从两份交接快照筛出纯滑移。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "rendition_parent_staleness.py",
+    "title": "派生交付物仍绑定已替换母版",
+    "description": "按依赖链追溯每个派生件，列出不在本交付路线指定母版中的最终来源；同时识别缺失父版本和依赖循环，不能冒充真实性验证。",
+    "search_keywords_en": "media encoding delivery manifest provenance versions detect orphan derivative revision stale lineage",
+    "search_keywords_zh": "母版派生谱系断环 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/starreel/starreel-mcp/blob/main/SKILL.md",
+    "difference": "用冻结快照登记交付并防止交付依据漂移；这里检查按路线规定的多级当前母版根与清单实录是否冲突。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "credit_exposure_regression.py",
+    "title": "片尾字幕修订后个人姓名累计曝光不足",
+    "description": "按姓名稳定编号合并可见时间段，比较旧、新剪辑，找出本来达标、现在累计曝光不足的名字。",
+    "search_keywords_en": "credit roll per-person visibility seconds window compared two versions minimum readable exposure credit shared”;”",
+    "search_keywords_zh": "片尾名单停留债务 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/candyandy951/ae-csv-to-credits",
+    "difference": "由 CSV 生成字幕条目；不比较同一姓名在两版片尾中的实际可见区间并做并集。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "break_marker_intrusion.py",
+    "title": "广告断点从安全间隙移动进保护段",
+    "description": "检查同名同保护段的新旧时码，报告只有新版断点进入保护段的情况；半开区间，开始帧属于保护段，结束帧不属于。",
+    "search_keywords_en": "broadcast break marker moving inside protected scene new cut timeline revision check",
+    "search_keywords_zh": "广告禁切位检查 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/mackandall/jellyfin-plugin-comskip-segments",
+    "difference": "自动寻找节目广告段；没有依据用户定义的保护段比对两次剪辑的断点新侵入。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "dialogue_polarity_projection.py",
+    "title": "两级下混让指定录音在监听中抵消",
+    "description": "把指定声源经声道导向表与监听折叠表做两次线性映射，仅在正负路径确实互抵后报警；不分析媒体波形。",
+    "search_keywords_en": "audio matrices consecutive downmix cancel designated dialogue source opposite polarity downstream monitor layout",
+    "search_keywords_zh": "折叠导向左右合成抵消 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/kajisho5/ffmpeg-skill/blob/main/scripts/audio.py",
+    "difference": "应用固定下混配方处理真实媒体；不把编辑手工声明的两级矩阵传播到指定对白声源上以定位抵消。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "stock_consent_handles.py",
+    "title": "授权时间段之外的转场预留",
+    "description": "源素材授权为可用帧区间。只报告可见区间已完整获准、但扩大到转场预留后才越过同一完整获准连续区间的镜头；不给法律意见。",
+    "search_keywords_en": "stock footage license allowed time span compare timeline source edits handles editorial",
+    "search_keywords_zh": "镜头授权时间裁剪 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/shutterstock/public-api-javascript-sdk/blob/master/docs/VideosApi.md",
+    "difference": "选择或购买素材许可；不核对已提供的时间范围与编辑转场帧预留相交。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "poster_timestamp_source_shift.py",
+    "title": "封面时间戳仍有效却已指向另一镜头",
+    "description": "按时间线取海报帧并计算实际源帧，只检测旧、新都唯一匹配的海报点；线性正速、倒速或静帧，忽略多轨冲突。",
+    "search_keywords_en": "video poster timestamp still in timeline but different source scene after edit revision audit",
+    "search_keywords_zh": "视频海报时移 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/EddieViz/hyperframes-101/blob/main/skills/short-form-video/SKILL.md",
+    "difference": "说明原时间定位与剪辑时间定位偏移；未见检查两份剪辑中相同海报点解析到的素材帧是否被换掉。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "freeze_donor_boundary.py",
+    "title": "冻结画面最后一帧悄然换成了相邻帧",
+    "description": "比较事件同素材的冻结帧在两版素材所选区间中是否仍引用原边界帧；稳定事件编号由操作者提供。",
+    "search_keywords_en": "freeze frame source donor frame accidentally changed clip edit revision trim freeze reference",
+    "search_keywords_zh": "静帧跨剪切复用 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/XIANGDEEN/cutlist-editor",
+    "difference": "提供剪辑操作；未见区分手工保持冻结帧与冻结端点随素材裁剪漂移。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "transition_donor_swap.py",
+    "title": "转场长度没变却交换了进出素材",
+    "description": "找出两版同长度转场中，来路和去路素材正好对调的事件；仅报确切互换，不报单边替换。",
+    "search_keywords_en": "EDL transition overlap refers two sources compare revised source handles",
+    "search_keywords_zh": "镜头重叠素材错位 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/leancoderkavy/premiere-pro-mcp/blob/main/src/tools/advanced.ts",
+    "difference": "能改动转场附近的素材边界并验证变更；未见对两份转场清单保持同长度的来路与去路互换进行诊断。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  },
+  {
+    "script": "voice_take_scene_clash.py",
+    "title": "旁白录音在互斥场景被意外复用",
+    "description": "找出同一录音编号被两个明确互斥的场景采用的情况；并非语音指纹去重，允许预先声明的特定配对复用。",
+    "search_keywords_en": "voiceover delivery takes spoken source line reused multiple scenes recording gap editorial manifest",
+    "search_keywords_zh": "旁白录制源洞察 开源 影片 剪辑 清单",
+    "nearest_url": "https://github.com/fal-ai-community/skills/blob/main/skills/fal-video-production/references/production-guide.md",
+    "difference": "描述旁白制作流程；未见检查场景互斥关系、录音复用和逐配对白名单。",
+    "status": "公开搜索未找到功能等价实现，不代表全站不存在",
+    "verification": "自带阳性及边界用例；另以实际命令行检查退出码"
+  }
+]
