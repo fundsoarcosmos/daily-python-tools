@@ -1,0 +1,219 @@
+[
+  {
+    "path": "seed_resume.py",
+    "title": "断点续跑种子配置漂移",
+    "description": "对象，runs 每项是 {lineage,segment,seed,params}，seed 为整数",
+    "search_queries": [
+      "checkpoint resume seeds same seed changed configuration by segment experiment audit",
+      "恢复实验时同一随机种子对应不同配置"
+    ],
+    "closest_url": "https://github.com/zqiu24/slm-research/blob/main/SPEC.md",
+    "difference": "参考项目检查运行配置和断点配置；此工具按谱系、相同种子和多个续跑片段归组，比较配置集合。",
+    "self_tests": 2
+  },
+  {
+    "path": "newly_paired.py",
+    "title": "识别新增可成对比较的评估样本",
+    "description": "对象，models 是两个模型名；before/after 每项是 [样本名,模型名]，报告导致新增配对的原缺方",
+    "search_queries": [
+      "comparing experiment snapshot audit newly pairable model evaluation coverage pair missing prior baseline",
+      "成对评估跨快照新增可比较单元"
+    ],
+    "closest_url": "https://github.com/microsoft/evolving-intent/blob/main/evaluation/README.md",
+    "difference": "参考项目定义特定任务的评估；此工具专门对比两个覆盖快照，定位原本单边、随后配对的样本及原来缺失方。",
+    "self_tests": 2
+  },
+  {
+    "path": "sample_reorder.py",
+    "title": "核对固定种子抽样名单重排",
+    "description": "对象，before/after 是同一批唯一字符串标识的两个排列；seed 与 size 为整数",
+    "search_queries": [
+      "detect reordered sampling frame fixed seed selected ids change before after auditor",
+      "抽样名单重排固定种子改变选中记录"
+    ],
+    "closest_url": "https://github.com/ron-rivest/consistent_sampler",
+    "difference": "参考项目生成一致性审计样本；此工具复演既有的按位置抽样，隔离纯重排导致的成员进出，不生成新一致性采样方案。",
+    "self_tests": 2
+  },
+  {
+    "path": "dedup_survivor.py",
+    "title": "核查纯重排导致的去重代表换人",
+    "description": "对象，before/after 是 [组标识,记录标识] 列表，记录标识唯一",
+    "search_queries": [
+      "report deduplication keep first duplicate representative changes across input reorder visual diff",
+      "记录去重首条保留跨快照代表改变"
+    ],
+    "closest_url": "https://github.com/worldbank/FuzzyAI/blob/master/deduplix/utils.py",
+    "difference": "参考项目标识并处理重复数据；此工具要求成员与组不变，只输出两种顺序下的首条保留标识差异。",
+    "self_tests": 2
+  },
+  {
+    "path": "fold_rename.py",
+    "title": "验证交叉验证折号是否只是改名",
+    "description": "对象，before/after 是 样本→折号 的映射；折号为字符串",
+    "search_queries": [
+      "identify equivalent fold assignments up to fold label permutation sample map checker CLI",
+      "折号重命名划分相同编号置换对账"
+    ],
+    "closest_url": "https://github.com/WSobo/IF-Split/blob/main/PLAN.md",
+    "difference": "参考项目生成随快照稳定的划分；此工具比较既有两套划分，区分任意折号双射与成员拆合。",
+    "self_tests": 2
+  },
+  {
+    "path": "boundary_double.py",
+    "title": "定位相邻闭区间造成的事件重复归窗",
+    "description": "对象，windows 为 [窗口名,开端,结尾]，events 为 [事件名,整数时间]",
+    "search_queries": [
+      "double assignment exact shared endpoint adjacent inclusive time windows audit recorded events",
+      "闭区间共用边界事件重复归窗"
+    ],
+    "closest_url": "https://github.com/just-every/run-placemat/blob/main/CONTRACT.md",
+    "difference": "参考项目讨论调度区间；此工具根据实际观测时间点报告相接闭区间的重复边界分配，不报告任意窗口重叠。",
+    "self_tests": 2
+  },
+  {
+    "path": "step_disagree.py",
+    "title": "检测恢复后的重叠步数值冲突",
+    "description": "对象，rows 为 [片段,全局步,指标名,十进制数值]，tolerance 可选且非负",
+    "search_queries": [
+      "merge training resume segments report overlapping global steps differing metric values rather than deduplicate",
+      "恢复训练日志全局步重叠数值冲突"
+    ],
+    "closest_url": "https://github.com/anishpentyala/resumecheck",
+    "difference": "参考项目比较无中断训练和续跑轨迹；此工具没有无中断基线，查同一全局步被不同续跑片段写出的互斥观测。",
+    "self_tests": 2
+  },
+  {
+    "path": "taxonomy_reparent.py",
+    "title": "查找不改标签名却改变祖先路径的分类",
+    "description": "对象，before/after 字典键为稳定标签码，值为 [标签名,上级码或 null]",
+    "search_queries": [
+      "label taxonomy cross version stable identifier same caption parent path moved annotation audit CLI",
+      "标签码同名但上级路径改变标注审计"
+    ],
+    "closest_url": "https://github.com/HumanSignal/label-studio/releases",
+    "difference": "参考项目是标注系统并支持分类模板；此工具比较稳定且标签名未改的分类码在两个树版本中的完整祖先路径。",
+    "self_tests": 2
+  },
+  {
+    "path": "coverage_parent.py",
+    "title": "找出配对覆盖限制引起的名次反转",
+    "description": "对象，a/b 各为 样本标识→十进制分数 对象；仅报告严格名次反转",
+    "search_queries": [
+      "compare experiment head to head ranking aggregate direction reversals mask complete paired cells uneven coverage",
+      "不配对覆盖和严格配对后的排名反转"
+    ],
+    "closest_url": "https://github.com/ArcInstitute/cell-eval2/blob/main/docs/metrics.md",
+    "difference": "参考项目定义指定评估的缺失值处理；此工具并列核算全量均值与交集均值，只报告排名反转及造成覆盖差异的样本。",
+    "self_tests": 2
+  },
+  {
+    "path": "first_failure_order.py",
+    "title": "量化排除瀑布图的顺序敏感性",
+    "description": "对象，order 为判据优先序；failures 是 样本名→失败判据数组 对象",
+    "search_queries": [
+      "first failed criterion attribution sensitivity reverse ordered exclusion waterfall overlap subjects audit",
+      "按首次剔除归因筛选顺序逆序敏感性"
+    ],
+    "closest_url": "https://github.com/starlab-ai/research-handbook/blob/main/guide/06_methods/randomized_controlled_trial.md",
+    "difference": "参考文档描述实验流程和判据；此工具计算既有样本失败日志在原顺序和逆序中首次失败判据的归因变化。",
+    "self_tests": 2
+  },
+  {
+    "path": "cadence_phase.py",
+    "title": "核查同周期采样组的时间格点偏移",
+    "description": "对象，period 为正整数，groups 为 名称→整数时间列表；至少两个观测才比较",
+    "search_queries": [
+      "scheduled sampling cohorts equal cadence different phase timestamp offset audit modulo same interval",
+      "同采样频率时间格点相位偏移分组检查"
+    ],
+    "closest_url": "https://github.com/PredictabilityAtScale/anomaly-detection",
+    "difference": "参考项目查时间序列异常和位移；此工具不看测量值，只按时间格点识别有相同规律采样周期但相位不同的组。",
+    "self_tests": 2
+  },
+  {
+    "path": "bool_key_collision.py",
+    "title": "定位 Python 实验分组键的布尔数值合并",
+    "description": "对象，rows 为 [记录标识,原始 JSON 标量分组键]，只报告布尔和数值混分组",
+    "search_queries": [
+      "python JSON true 1 grouping keys collapsed semantic type collision checker research parameters",
+      "实验分组键真值与数字碰撞检测"
+    ],
+    "closest_url": "https://github.com/python/cpython/blob/main/Lib/json/encoder.py",
+    "difference": "参考源码定义 JSON 类型如何编码；此工具检查实际分组行的布尔与数值键碰撞，并保留被误合并记录的原始类型和值。",
+    "self_tests": 2
+  },
+  {
+    "path": "rounded_ties.py",
+    "title": "找出报告四舍六入五成双产生的假并列",
+    "description": "对象，digits 为小数位数，scores 为 名称→原始十进制数值 对象",
+    "search_queries": [
+      "published rounded experiment leaderboard new ties compare exact score audit CLI",
+      "榜单显示精度舍入新并列检测"
+    ],
+    "closest_url": "https://github.com/open-compass/opencompass/issues/2574",
+    "difference": "参考议题识别具体榜单已有的精确分数平手；此工具只找真实分数不同、发布精度下变成平手的组。",
+    "self_tests": 2
+  },
+  {
+    "path": "contrast_missing.py",
+    "title": "逐层核对计划对照组是否有观测",
+    "description": "对象，treatment/control 为组名；strata 为预注册层名数组；rows 为 [层,组]",
+    "search_queries": [
+      "factorial design planned reference level contrast missing only within observed stratum audit paired controls CLI",
+      "各分层组合缺计划对照实验检测"
+    ],
+    "closest_url": "https://github.com/cran/cofad",
+    "difference": "参考项目执行因子对比统计；此工具把预注册层与观测名单对账，明确缺处理组、缺对照组或两边都缺，不估计效应。",
+    "self_tests": 2
+  },
+  {
+    "path": "nonrectangular_holes.py",
+    "title": "把参数网格缺跑项按相邻索引连片",
+    "description": "对象，axes 是各参数的有序字符串取值数组；done 是执行过的坐标数组",
+    "search_queries": [
+      "factorial experiment incomplete grid connected components of missing parameter cells audit",
+      "实验参数网格缺失连通区域检测"
+    ],
+    "closest_url": "https://github.com/singmann/afex",
+    "difference": "参考项目做因子实验方差分析；此工具连通化尚未执行的索引坐标，供按缺口成片补跑。",
+    "self_tests": 2
+  },
+  {
+    "path": "first_observed_future.py",
+    "title": "核对离线复跑同可见延迟下的可用性翻转",
+    "description": "对象，lag 为允许迟到量；before/after 字典值是 [发生时刻,首次可读时刻] 整数，事件身份及发生时刻必须相同",
+    "search_queries": [
+      "offline evaluation as of event time input feature first observed later changed snapshot provenance audit",
+      "离线评估使用未来才到达的记录审计",
+      "compare two feature snapshots same event ingestion delay cutoff changes eligibility point in time audit"
+    ],
+    "closest_url": "https://github.com/feast-dev/feast/issues/6615",
+    "difference": "Feast 议题建议在时间点连接中增加可见时间过滤；此工具不连接或生成特征，只比较同一事件集两份快照在固定迟到上限下的资格翻转和原新延迟。",
+    "self_tests": 2
+  },
+  {
+    "path": "duplicate_checkpoint_claim.py",
+    "title": "找出同一检查点内容被标为不同训练轮次",
+    "description": "对象，rows 为 [实验谱系,文件散列,轮次,标签]；输入散列为已计算的非空字符串",
+    "search_queries": [
+      "same artifact checksum different epoch checkpoint declarations error audit manifest timestamps",
+      "同一模型文件散列被标注为不同训练轮次"
+    ],
+    "closest_url": "https://github.com/Shellghostt/BuildTrace",
+    "difference": "参考项目核验构建产物清单和出处；此工具以实验谱系及内容散列分组，专报同一文件字节被声明为不同轮次的元数据冲突。",
+    "self_tests": 2
+  },
+  {
+    "path": "overlap_offsets.py",
+    "title": "审计同一盲评者是否见过重叠原文片段",
+    "description": "对象，rows 为 [评审,原文标识,题目,起始偏移,结束偏移]；半开区间",
+    "search_queries": [
+      "experiment blind annotation reviewer task spans same judge overlapping offset ranges nonidentical items audit",
+      "盲评同评审重合片段暴露审计"
+    ],
+    "closest_url": "https://github.com/aradmanamnaoon/Holdout-Ledger/blob/main/docs/independent_evaluation_protocol.md",
+    "difference": "参考协议说明独立评估；此工具从盲评任务元数据找同一评审者在不同题目中的原文区间重叠，并输出实际交叠偏移。",
+    "self_tests": 2
+  }
+]
